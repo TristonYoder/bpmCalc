@@ -52,14 +52,13 @@
               <option value="96000">96 kHz</option>
             </select>
           </div>
-          <div class="setting-item">
-            <label for="timeSigSelect">Time Signature</label>
-            <select id="timeSigSelect">
-              <option value="4" selected>4/4</option>
-              <option value="3">3/4</option>
-              <option value="2">2/4</option>
-              <option value="6">6/8 (3 beats)</option>
-            </select>
+          <div class="setting-item setting-item--timesig">
+            <label>Time Signature</label>
+            <div class="time-sig-input">
+              <input type="number" id="timeSigNum" min="1" max="32" value="4" aria-label="Time signature numerator">
+              <div class="time-sig-divider"></div>
+              <input type="number" id="timeSigDen" min="1" max="64" value="4" aria-label="Time signature denominator">
+            </div>
           </div>
         </div>
       </section>

@@ -185,6 +185,7 @@ kbd {
   gap: 1rem;
   margin-top: 1.75rem;
   flex-wrap: wrap;
+  align-items: flex-end;
 }
 
 .setting-item {
@@ -201,6 +202,11 @@ kbd {
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: var(--text-muted);
+}
+
+.setting-item--timesig {
+  flex: 0 0 auto;
+  align-items: center;
 }
 
 select {
@@ -223,6 +229,50 @@ select {
 select:focus {
   outline: none;
   border-color: var(--accent);
+}
+
+/* ── Time Signature stacked input ── */
+.time-sig-input {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  width: 64px;
+}
+
+.time-sig-input input[type="number"] {
+  width: 100%;
+  padding: 0.3rem 0;
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-family: 'Roboto Condensed', sans-serif;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  -moz-appearance: textfield;
+  line-height: 1;
+  display: block;
+}
+
+.time-sig-input input[type="number"]::-webkit-inner-spin-button,
+.time-sig-input input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.time-sig-input input[type="number"]:focus {
+  outline: none;
+  background: rgba(235, 231, 23, 0.08);
+}
+
+.time-sig-divider {
+  width: 100%;
+  height: 2px;
+  background: var(--border-color);
+  flex-shrink: 0;
 }
 
 /* ── Results Table ── */

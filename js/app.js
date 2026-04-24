@@ -1,5 +1,10 @@
 const DIVISIONS = [
-  { name: '1 Bar',           label: '1 bar',  beats: null,  type: 'bar' },
+  { name: '1 Bar',           bars: 1,                       type: 'bar' },
+  { name: '2 Bars',          bars: 2,                       type: 'bar' },
+  { name: '4 Bars',          bars: 4,                       type: 'bar' },
+  { name: '8 Bars',          bars: 8,                       type: 'bar' },
+  { name: '12 Bars',         bars: 12,                      type: 'bar' },
+  { name: '16 Bars',         bars: 16,                      type: 'bar' },
   { name: 'Whole',           label: '1/1',    beats: 4,     type: 'straight' },
   { name: 'Dotted Half',     label: '1/2 ·',  beats: 3,     type: 'dotted' },
   { name: 'Half',            label: '1/2',    beats: 2,     type: 'straight' },
@@ -22,8 +27,13 @@ let state = {
   bpm: 120,
   fps: 30,
   sampleRate: 48000,
-  timeSigBeats: 4,
+  timeSigNum: 4,
+  timeSigDen: 4,
 };
+
+function timeSigBeats() {
+  return state.timeSigNum * (4 / state.timeSigDen);
+}
 
 let tapTimes = [];
 let tapResetTimer = null;
@@ -32,7 +42,8 @@ let holdInterval = null;
 // ── Computation ──────────────────────────────────────────────────────────────
 
 function getBeats(div) {
-  return div.beats === null ? state.timeSigBeats : div.beats;
+  if (div.type === 'bar') return timeSigBeats() * div.bars;
+  return div.beats;
 }
 
 function compute(beats) {
@@ -90,7 +101,10 @@ function renderTable() {
 
     // Division name cell
     const tdName = document.createElement('td');
-    tdName.innerHTML = `<span class="div-name">${div.name}</span><span class="div-label">${div.label}</span>`;
+    const label = div.type === 'bar'
+      ? `${div.bars > 1 ? div.bars + '× ' : ''}${state.timeSigNum}/${state.timeSigDen}`
+      : div.label;
+    tdName.innerHTML = `<span class="div-name">${div.name}</span><span class="div-label">${label}</span>`;
     tr.appendChild(tdName);
 
     // Value cells
@@ -199,7 +213,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const tapBtn = document.getElementById('tapBtn');
   const fpsSelect = document.getElementById('fpsSelect');
   const sampleRateSelect = document.getElementById('sampleRateSelect');
-  const timeSigSelect = document.getElementById('timeSigSelect');
+  const timeSigNum = document.getElementById('timeSigNum');
+  const timeSigDen = document.getElementById('timeSigDen');
 
   bpmInput.addEventListener('input', () => {
     const v = parseInt(bpmInput.value);
@@ -241,10 +256,18 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTable();
   });
 
-  timeSigSelect.addEventListener('change', () => {
-    state.timeSigBeats = parseInt(timeSigSelect.value);
+  function updateTimeSig() {
+    const num = parseInt(timeSigNum.value);
+    const den = parseInt(timeSigDen.value);
+    if (!isNaN(num) && num >= 1) state.timeSigNum = num;
+    if (!isNaN(den) && den >= 1) state.timeSigDen = den;
     renderTable();
-  });
+  }
+
+  timeSigNum.addEventListener('input', updateTimeSig);
+  timeSigNum.addEventListener('change', updateTimeSig);
+  timeSigDen.addEventListener('input', updateTimeSig);
+  timeSigDen.addEventListener('change', updateTimeSig);
 
   renderTable();
 });
